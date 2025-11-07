@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>schwegler.online – Leder-Schlüsselanhänger mit Gravur</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Handgefertigte Leder-Schlüsselanhänger mit Wunschgravur. Wähle: Amazon-Store oder ledergravur.com.">
+  <meta name="robots" content="index,follow">
+
+  <!-- Open Graph (für Link-Vorschau) -->
+  <meta property="og:title" content="schwegler.online – Leder-Schlüsselanhänger mit Gravur">
+  <meta property="og:description" content="Weiter zum Amazon-Store oder zu ledergravur.com.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://schwegler.online/">
+  <!-- TODO: ersetze durch ein Social-Preview-Bild -->
+  <!-- <meta property="og:image" content="https://schwegler.online/path/preview.jpg"> -->
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif;
+      color:#0b0b0b; background:#000;
+    }
+
+    /* Vollflächiges Hintergrundbild (Schlüsselanhänger) */
+    .bg{
+      position:fixed; inset:0;
+      background:#111 center/cover no-repeat;
+      /* TODO: HINTERGRUNDBILD ERSETZEN (WebP, ≥2000px): */
+      background-image:url("https://schwegler.online/path/TO-BE-REPLACED-background.webp");
+      z-index:-2;
+    }
+    .overlay{
+      position:fixed; inset:0;
+      background:linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.5));
+      z-index:-1;
+    }
+
+    /* Haupt-Wrapper (Platz unten für Kontaktbalken) */
+    .wrap{
+      min-height:100%;
+      display:grid; place-items:center;
+      padding:6vh 3vw 18vh;
+    }
+    /* Panel mit zwei Kacheln */
+    .panel{
+      display:flex; gap:2rem; flex-wrap:wrap;
+      align-items:center; justify-content:center;
+      width:min(94vw, 980px);
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:18px;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding:2rem 2.2rem; text-align:center;
+    }
+    /* SEO-H1, visuell versteckt */
+    h1.visually-hidden{
+      position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;
+    }
+
+    .tile{
+      flex:1 1 300px;
+      min-width:280px; max-width:420px;
+      background:#fff; border:1px solid #ececec; border-radius:18px;
+      padding:1.2rem 1.2rem 1.4rem;
+      box-shadow:0 10px 22px rgba(0,0,0,.25);
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .tile:hover{ transform:translateY(-2px); box-shadow:0 14px 28px rgba(0,0,0,.3); }
+    .tile h2{ font-size:1.1rem; margin:.25rem 0 .6rem }
+    .tile p{ font-size:.95rem; color:#444 }
+    .tile .thumb{
+      display:block; width:100%; height:190px;
+      object-fit:contain; object-position:center; margin-bottom:.65rem;
+      background:#fafafa;
+    }
+    .tile a.btn{
+      display:inline-flex; align-items:center; gap:.6rem;
+      margin-top:.9rem; padding:.85rem 1.1rem;
+      border-radius:12px; font-weight:700; text-decoration:none; color:#fff; background:#111;
+    }
+    .tile a.btn:focus{ outline:2px solid #000; outline-offset:2px }
+
+    /* Amazon-Button als Grafik (wie unten rechts bisher) */
+    .amazon-btn{ background:#111; padding:0; border-radius:12px; overflow:hidden }
+    .amazon-btn img{ display:block; height:44px; width:auto }
+
+    /* Branding oben links: neues Logo „mit Menschen“ → führt zu ledergravur.com */
+    .brand{
+      position:fixed; top:16px; left:16px; z-index:2;
+    }
+    .brand img{
+      height:44px; width:auto; display:block;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,.55));
+    }
+
+    /* Weißer Kontaktbalken unten (wie auf deiner aktuellen Seite) */
+    .contact-bar{
+      position:fixed; left:0; right:0; bottom:0;
+      background:#fff; border-top:1px solid #e5e5e5;
+      padding:12px 12px 14px;
+      display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
+      z-index:3;
+    }
+    .cta-wa,.cta-tg{
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:.9rem 1.2rem; border-radius:10px; color:#fff; text-decoration:none; font-weight:700;
+      box-shadow:0 6px 16px rgba(0,0,0,.18);
+    }
+    .cta-wa{ background:#25D366 } /* WhatsApp */
+    .cta-tg{ background:#2AABEE } /* Telegram */
+    .cta-wa svg,.cta-tg svg{ width:20px; height:20px }
+
+    @media (max-width:560px){
+      .panel{ padding:1.2rem; gap:1rem }
+      .tile{ min-width:250px }
+      .tile .thumb{ height:160px }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hintergrund -->
+  <div class="bg" role="img" aria-label="Leder-Schlüsselanhänger mit Gravur"></div>
+  <div class="overlay"></div>
+
+  <!-- Klickbares neues Logo (mit Menschen) → ledergravur.com -->
+  <a class="brand" href="https://ledergravur.com" target="_blank" rel="noopener" aria-label="Zu ledergravur.com">
+    <!-- TODO: LOGO MIT MENSCHEN ERSETZEN -->
+    <img src="https://schwegler.online/path/TO-BE-REPLACED-logo-people.png" alt="ledergravur.com">
+  </a>
+
+  <main class="wrap" aria-label="Zielauswahl">
+    <h1 class="visually-hidden">Individualisierte Leder-Schlüsselanhänger – Wunschgravur</h1>
+
+    <section class="panel">
+      <!-- Kachel 1: ledergravur.com (Logo im Inhalt) -->
+      <article class="tile" aria-labelledby="kachel-lg">
+        <!-- TODO: gleicher/neuer Logo-Pfad wie oben -->
+        <img class="thumb" src="https://schwegler.online/path/TO-BE-REPLACED-logo-people-wide.png" alt="ledergravur.com – Logo">
+        <h2 id="kachel-lg">Zu ledergravur.com</h2>
+        <p>Mehr Informationen und weitere handgefertigte Produkte.</p>
+        <a class="btn" href="https://ledergravur.com" target="_blank" rel="noopener" aria-label="Zu ledergravur.com wechseln">
+          Weiter zu ledergravur.com
+        </a>
+      </article>
+
+      <!-- Kachel 2: Amazon-Store (mit deiner bestehenden Amazon-Schaltfläche als Grafik) -->
+      <article class="tile" aria-labelledby="kachel-amz">
+        <!-- Optional: neutrales Produktmotiv oder leer lassen -->
+        <img class="thumb" src="https://schwegler.online/path/TO-BE-REPLACED-product.webp" alt="Schlüsselanhänger mit Gravur">
+        <h2 id="kachel-amz">Zum Amazon-Store</h2>
+        <p>Alle Varianten, Bilder und tagesaktuelle Preise.</p>
+        <!-- TODO: HIER Amazon-Button-Grafik (die du unten rechts nutzt) + deinen Store-Link einsetzen -->
+        <a class="btn amazon-btn" href="https://www.amazon.de/stores/SCHWEGLERonline/page/49ACF263-52B6-44D9-A82C-05EA93ECE988?lp_asin=B0D98RBQT9&ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto" target="_blank" rel="noopener" aria-label="Zum Amazon-Store">
+          <img src="https://schwegler.online/path/TO-BE-REPLACED-amazon-button.png" alt="Amazon">
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <!-- Weißer Kontaktbalken unten (WhatsApp & Telegram bleiben erhalten) -->
+  <div class="contact-bar" role="navigation" aria-label="Direkter Kontakt">
+    <!-- TODO: ECHTE WhatsApp- und Telegram-Links setzen -->
+    <a class="cta-wa" href="https://wa.me/49XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Direkt via WhatsApp schreiben">
+      <!-- WhatsApp Icon (SVG) -->
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#fff" d="M19.1 17.6c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2s-.8.9-1 .9-.5 0-.8-.4c-.4-.4-1.4-1.3-1.4-3.1s.9-2.1 1.2-2.4c.1-.1.1-.2.2-.3.1-.2.1-.4 0-.6s-.7-1.7-.9-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.3 3.5 5.5 4.8.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.1-1.4-.3-.2-.6-.3-.9-.5z"/><path fill="#fff" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.7 5.8L4 29l8.4-1.8c1.7.9 3.6 1.3 5.6 1.3 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22.2c-1.8 0-3.5-.5-4.9-1.4l-.4-.2-5.1 1.1 1.1-5.1-.3-.5C5.5 17.7 5 16.4 5 15c0-6.1 4.9-11 11-11s11 4.9 11 11-4.9 11-11 11z"/></svg>
+      Direkter WhatsApp-Kontakt
+    </a>
+
+    <a class="cta-tg" href="https://t.me/DEIN_TELEGRAM_USERNAME" target="_blank" rel="noopener" aria-label="Direkt via Telegram schreiben">
+      <!-- Telegram Icon (SVG) -->
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#fff" d="M120 0a120 120 0 1 0 0 240 120 120 0 0 0 0-240zm55.9 82.6L97 132.5c-2.1 1.8-3.4.8-3.7-.2l-8.9-29.3c-.5-1.7.7-2.6 2.3-3.2l75.8-29.3c3.5-1.5 6.8 2.1 5.2 4.9zM103 169.4c-1.6 0-1.3-.6-1.8-2.1l-6.5-21.4 51.9-39.7c2.4-1.6 4.6-.7 2.8 1.1l-41.9 38.1-4.5 24c-.3 1.3-.9 2-2 2z"/></svg>
+      Direkter Telegram-Kontakt
+    </a>
+  </div>
+</body>
+</html>
